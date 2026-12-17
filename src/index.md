@@ -32,7 +32,7 @@ The product is not finished, and this site exists partly to say so precisely. Th
 page through a service worker with TLS 1.3 in the worker; that path carries the corpus and the DNS
 demo. It has no sandbox, no JavaScript rewriting pass, no HTTP/2, no way to keep a page alive across a
 carrier drop (resumption is not yet reachable from the C ABI), and no general UDP beyond one connected
-association. The [status page](status.md#no-such-anchor) lists what works, what does not, and what each missing piece
+association. The [status page](status.md) lists what works, what does not, and what each missing piece
 waits on; [the v2 plan](https://github.com/getwtp/wayfarer/blob/main/docs/v2-plan.md) is the plan of
 record for the rest.
 
@@ -42,7 +42,7 @@ record for the rest.
 |---|---|
 | use it, from a relay to a real page | [Using it](guide.md) |
 | touch it without installing a proxy | [The demos](demos.md) |
-| see what is measured and what is missing | [Status](status.md#no-such-anchor) |
+| see what is measured and what is missing | [Status](status.md) |
 | know what loads today | [Compatibility and coverage](compatibility.md) |
 | understand a design choice | [What is being decided](design.md) |
 | find the code for one piece | [Where to read the code](code.md) |
