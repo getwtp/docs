@@ -8,7 +8,7 @@ released bytes and pin them, rather than building a sibling checkout. The rule a
 |---|---|
 | [getwtp/wayfarer](https://github.com/getwtp/wayfarer) | The contract and the host: protocol drafts, golden vectors (`spec/vectors.json`), the Node reference relay, the C client (`wayfetch`), the browser service worker and JS face, the corpus, the lossy-link benchmark, and the design and guide documents. |
 | [getwtp/translator](https://github.com/getwtp/translator) | The WTP core as a Rust crate (`wtp`): frames, flow control, streams, session state, and the `waf_*` C ABI. Compiled to WASM and consumed as a release asset. |
-| [getwtp/http](https://github.com/getwtp/http) | TLS (rustls) and HTTP/1.1 over WTP, plus the `wayfarer fetch` binary. |
+| [getwtp/http](https://github.com/getwtp/http/blob/main/does-not-exist.md) | TLS (rustls) and HTTP/1.1 over WTP, plus the `wayfarer fetch` binary. |
 | [getwtp/wtls](https://github.com/getwtp/wtls) | TLS 1.3 for `wasm32-unknown-unknown`: handshake, record layer, certificate validation, X25519, ALPN `http/1.1`. |
 | [getwtp/rewriter](https://github.com/getwtp/rewriter) | Prefix mapping for URL-bearing HTML attributes and CSS `url()` values; nothing else is rewritten. |
 | [getwtp/posthouse](https://github.com/getwtp/posthouse) | The production relay: WebSocket and WebTransport carriers, UDP associations, resumption and pacing, over the `wtp` wire codec. |
