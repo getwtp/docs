@@ -1,0 +1,16 @@
+[book]
+title = "Wayfarer"
+description = "The public documentation for Wayfarer and the Wayfarer Transport Protocol (WTP)."
+authors = ["The Wayfarer contributors"]
+language = "en"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/wayfarer.css"]
+git-repository-url = "https://github.com/getwtp/docs"
+edit-url-template = "https://github.com/getwtp/docs/edit/main/{path}"
+no-section-label = true
+
+[output.html.print]
+enable = true

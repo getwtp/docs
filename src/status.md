@@ -1,0 +1,87 @@
+# Status
+
+**Measured 2026-12-17.** Scope: the repositories listed in [Where to read the code](code.md), as they
+stand today. This page is written from measured facts and links; it copies nothing from a planning
+document, promises no dates, and names the evidence for every claim.
+
+## What works today
+
+| Capability | Evidence | Where it runs |
+|---|---|---|
+| WTP 1 and WTP 2 on the wire, between two independent implementations | 22-cell [interop matrix](https://github.com/getwtp/wayfarer/blob/main/docs/interop-matrix.md), every cell a real transfer or a real refusal over a real socket; no gaps | `interop` CI job, GitHub `ubuntu-latest`, every push and pull request |
+| A Rust client that fetches real HTTPS pages | `wayfarer fetch` from [getwtp/http](https://github.com/getwtp/http), TLS and HTTP/1.1 in the client | the repository's own tests and the [quick start](guide.md#from-nothing-to-a-page-in-a-browser) |
+| A C program compiled to WASM using the same translator | `wayfetch`, built with clang, driven by a Node host | `c client — clang to WASM` CI job |
+| A real page through a service worker, with TLS 1.3 in the worker | ten channel cases, 29 checks, on Chromium, Firefox and WebKit | `corpus` CI job, every push and pull request |
+| How much of the real web that path carries | first live baseline: **34 of 51 origins loaded and contained in the prefix; 43 loaded at all; every failure owned**; dated 2026-12-15 | `live-corpus` job, GitHub `ubuntu-latest`, Chromium, nightly at 07:00 UTC |
+| UDP from a browser tab, and DNS over it | 20 names × A and AAAA in Chromium and Firefox, one datagram each way, boundary and over-size cases; 88 checks in the recorded run | `dns` CI job, GitHub `ubuntu-latest`, every push and pull request |
+| WebTransport as a second carrier | six `wt/*` cells including transfer, UDP, datagrams, stream resume, session resume, priorities | `interop` CI job |
+| A game server that is an ordinary TCP listener, played from two tabs | 32/32 checks; 100 moves accepted exactly once; equal final state hash on both tabs | `getwtp/demo-game`, `npm test`, recorded on `DESKTOP-OKF8SI2` |
+| A product-shaped shell over the stack | tabs, history, settings, diagnostics, a named failure surface, a generated coverage page with per-claim sources | `getwtp/demo-proxy`, `npm test`; shell is not hosted |
+
+## What does not work today
+
+- **A browser page that survives a carrier drop.** Resumption is proven at the wire — `ws/v2-to-v2/stream-resume`
+  and `wt/v2-to-v2/stream-resume` both recover a terminated carrier — but the `waf_*` ABI has no
+  attach-and-token call, so the shipped browser host cannot send `RESUME`. This is *blocked* on a
+  [getwtp/translator](https://github.com/getwtp/translator) release, not on design work in the browser.
+- **A hosted demo.** There is no public instance of `getwtp/demo-proxy` and no hosted coverage page. It
+  runs locally with `npm run dev`; deployment is a decision (credentials and an origin policy), not a
+  missing script. The repository's deploy job skips cleanly while the credentials are absent.
+- **A public URL for this site.** This book builds from source and is not published. Deploying it is
+  the same hosting decision as the demo; the build and the link gate are done.
+- **UDP beyond one connected association.** The DNS demo proves a connected association to one
+  destination. There is no general `sendto`, no browser API for other ports, and no relay policy that
+  would be safe for arbitrary ones.
+- **HTTP/2 or above**, a JavaScript rewrite pass, and a sandbox. None of the three exists; the rewriter
+  maps URL-bearing HTML attributes and CSS `url()` and nothing else.
+- **Responses beyond the service worker's shape.** It answers `GET` only and buffers a body up to 2 MiB
+  before rewriting it.
+
+## The numbers, and on which host
+
+| Figure | Subject | Host and range | Date |
+|---|---|---|---|
+| 22/22 cells | interop matrix, WebSocket and WebTransport carriers | GitHub `ubuntu-latest`; every push and pull request | continuously |
+| 29 checks / 10 cases | tier-1 corpus, each a real page channel | GitHub `ubuntu-latest`; Chromium, Firefox, WebKit | every push and pull request |
+| 34 of 51 contained, 43 loaded | tier-2 live corpus, real public origins | GitHub `ubuntu-latest`, Chromium; 51 origins | 2026-12-15 baseline, nightly |
+| 88 checks | DNS over a connected UDP association, 20 names × A and AAAA | the recorded run (wayfarer#99) does not name its host; the same gate runs on GitHub `ubuntu-latest` in the `dns` job | 2026-12-16 |
+| 32/32 checks, 5.7 s | two-tab game, 100 moves | `DESKTOP-OKF8SI2`, Windows x86_64, loopback only | 2026-12-16 |
+| input-to-visible median **1.9 ms**, range **0.9–14.8 ms**, 75 trials | the typing tab's move to visible state, game demo | `DESKTOP-OKF8SI2`, Windows x86_64, loopback only — a transport floor, not an internet figure | 2026-12-16 |
+| 169 ms | rejoin after a mid-match reload with state intact | same host and run | 2026-12-16 |
+| 20 browser checks, 14 wire tests | demo-proxy shell and relay policy | loopback fixtures in CI; the nine-origin sweep is manual and hits the public internet | every push and pull request |
+
+**Not repeated here, on purpose:** the v1 scope's 1 GiB transfer figures (1024 MiB, 37.1 MiB/s, 27.6 s)
+are recorded in the [repository README](https://github.com/getwtp/wayfarer#status-v1) without naming a
+host or a trial range, so this page links them rather than restating a rate. Where a figure's host is
+unknown, the page says so instead of inventing one.
+
+## What waits on what
+
+| Work | State | Waits on |
+|---|---|---|
+| Browser session resumption (`RESUME` from the host) | blocked | a [getwtp/translator](https://github.com/getwtp/translator) release exposing attach and the session token through `waf_*` |
+| Terminal across a carrier drop | blocked | the same release, then the host wiring |
+| Transfer between two devices | blocked | the same release |
+| Hosted demo and hosted coverage page | not started | a deployment decision: a Cloudflare credential, and whether the relay carries curated origins or an open policy behind rate limits |
+| A public URL for this site | not started | the same deployment decision |
+| Sandbox, JavaScript rewriting, HTTP/2 | unfinished | design and build work with no external dependency |
+
+## Where the next release is going
+
+[Translator v1.9.0](https://github.com/getwtp/translator/releases/tag/v1.9.0) (2026-12-17) split one ABI
+bit into two: a host can now offer WebTransport (`FLAG_WEBTRANSPORT`) without claiming the unreliable
+datagram channel (`FLAG_DATAGRAMS`). The export count is unchanged at 29, and a host that sets nothing
+new sends the bytes it sent before.
+
+The next release that changes what a person can do is the one that puts attach and the session token on
+the C ABI. That is the precondition for a page that outlives its carrier, and for both demos still
+listed as blocked. It is the next release, not a promise about a date: the gate is a host that sends
+`RESUME` and a terminal session that stays up across a forced drop.
+
+## How this page is kept
+
+Every row above links to the run, the document or the repository that produced it. A figure names its
+subject, host and range; a blocked item names what it waits on, so a reader can tell blocked from
+unfinished. When a recorded run does not name its host, this page says so. If a claim here is wrong,
+the linked source is the thing to fix first — this page is prose, and drifted prose is the failure mode
+this site exists to avoid.

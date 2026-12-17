@@ -1,0 +1,4 @@
+{
+  "note": "External link failures are failures by default. An entry here is an exception with a reason, kept in the repository on purpose so it is reviewable. Hosts that rate-limit a checker are the only expected use.",
+  "allow": []
+}
