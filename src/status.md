@@ -72,6 +72,20 @@ are recorded in the [repository README](https://github.com/getwtp/wayfarer#statu
 host or a trial range, so this page links them rather than restating a rate. Where a figure's host is
 unknown, the page says so instead of inventing one.
 
+### What the C client's parsers are fuzzed against
+
+`http.c` and `url.c` — the response parser and the URL parser behind `wayfetch` — are fuzzed natively
+with **libFuzzer under ASAN+UBSAN**, from [`c/fuzz/`](https://github.com/getwtp/wayfarer/tree/main/c/fuzz)
+in `getwtp/wayfarer`. On 2026-12-17, on `capy-hollis-vm` (Linux x86_64, clang 19.1.7, 2 cores), a
+**short session** of 120 s per target produced **5,087,382 executions** of the response parser and
+**52,316,627** of the URL parser, reporting no out-of-bounds access, no integer overflow and no leak.
+This is a short session, not a soak; `c/fuzz/README.md` holds the exact build and run commands, so it
+reproduces on the reader's own machine. The same commit's
+`c/fuzz/bounds.mjs` (4/4) pins what the targets defend: a head of exactly **8192 bytes parses and 8193
+is refused**, a **chunked body decodes fed one byte per read**, and a **chunk size past the cap is
+refused before the multiply**. Not fuzzed by this harness: the Node host (`c/host.mjs`), the TLS layer
+and the relay — those are covered by the tests named elsewhere on this page.
+
 ## What waits on what
 
 | Work | State | Waits on |
