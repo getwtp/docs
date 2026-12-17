@@ -22,6 +22,10 @@ cargo build --release --manifest-path ../posthouse/Cargo.toml
 node browser/test-dns.mjs
 ```
 
+The gate starts `posthouse` with `--udp-ports=53`, serves the page on loopback, and drives both
+browsers. There is no hosted instance of the page or of the relay it needs, so this gate — not a URL —
+is how you try it.
+
 **Recorded:** 88 checks in the run that shipped in wayfarer#99 (2026-12-16): 20 names × A and AAAA in
 Chromium and Firefox, 40 questions → 40 datagrams out and 40 back, a zero-length and a 1024-byte
 datagram boundary-exact, a 1304-byte message refused with a sentence instead of split, and the page's
