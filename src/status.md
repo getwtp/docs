@@ -11,7 +11,7 @@ document, promises no dates, and names the evidence for every claim.
 | WTP 1 and WTP 2 on the wire, between two independent implementations | 22-cell [interop matrix](https://github.com/getwtp/wayfarer/blob/main/docs/interop-matrix.md), every cell a real transfer or a real refusal over a real socket; no gaps | `interop` CI job, GitHub `ubuntu-latest`, every push and pull request |
 | A Rust client that fetches real HTTPS pages | `wayfarer fetch` from [getwtp/http](https://github.com/getwtp/http), TLS and HTTP/1.1 in the client | the repository's own tests and the [quick start](guide.md#from-nothing-to-a-page-in-a-browser) |
 | A C program compiled to WASM using the same translator | `wayfetch`, built with clang, driven by a Node host | `c client — clang to WASM` CI job |
-| A real page through a service worker, with TLS 1.3 in the worker | ten channel cases, 29 checks, on Chromium, Firefox and WebKit, per the [corpus README](https://github.com/getwtp/wayfarer/blob/main/corpus/README.md) | `corpus` CI job, every push and pull request |
+| A real page through a service worker, with TLS 1.3 in the worker and request bodies | twenty-four cases, 230 checks, 31.7 s, on Chromium, Firefox and WebKit; two cases skipped on WebKit with the engine's reason printed, per the [corpus README](https://github.com/getwtp/wayfarer/blob/main/corpus/README.md) | `corpus` CI job, every push and pull request; the recorded run is `node corpus/run.mjs --engines=chromium,firefox,webkit` on `DESKTOP-OKF8SI2` (Windows, Node 24.12.0), 2026-12-17 |
 | How much of the real web that path carries | first live baseline: **34 of 51 origins loaded and contained in the prefix; 43 loaded at all; every failure owned**; dated 2026-12-15 in [design 004](https://github.com/getwtp/wayfarer/blob/main/docs/design/004-corpus-and-attribution.md), with the 43 and the five owned failures in [v2-plan B1](https://github.com/getwtp/wayfarer/blob/main/docs/v2-plan.md) | `live-corpus` job, GitHub `ubuntu-latest`, Chromium, nightly at 07:00 UTC |
 | UDP from a browser tab, and DNS over it | 20 names × A and AAAA in Chromium and Firefox, one datagram each way, boundary and over-size cases; **90/90 checks** in the `dns` job of [wayfarer run 50060458533](https://github.com/getwtp/wayfarer/actions/runs/50060458533) (2026-12-17), which prints `90/90 DNS-over-UDP checks passed` | `dns` CI job, GitHub `ubuntu-latest`, every push and pull request |
 | WebTransport as a second carrier | six `wt/*` cells including transfer, UDP, datagrams, stream resume, session resume, priorities | `interop` CI job |
@@ -34,20 +34,33 @@ document, promises no dates, and names the evidence for every claim.
   would be safe for arbitrary ones.
 - **HTTP/2 or above**, a JavaScript rewrite pass, and a sandbox. None of the three exists; the rewriter
   maps URL-bearing HTML attributes and CSS `url()` and nothing else.
-- **Responses beyond the service worker's shape.** It answers `GET` only and buffers a body up to 2 MiB
-  before rewriting it.
+- **Responses beyond the service worker's shape.** The request side carries `GET`, `HEAD`, `POST`,
+  `PUT`, `PATCH` and `DELETE`; a body is read whole and bounded at 1 MiB before a stream opens, and a
+  body past that bound is refused at the page with `413 wayfarer: request body over 1048576 bytes`
+  rather than truncated upstream. Methods outside that set still answer `405` with a sentence naming
+  the method. The response side still buffers a body up to 2 MiB before rewriting it, so a larger HTML
+  or CSS response streams unrewritten.
+- **A relay that serves a crowd.** It serves under load, but a WebTransport session admitted while the
+  relay is saturated can wedge until [getwtp/posthouse#13](https://github.com/getwtp/posthouse/issues/13)
+  is fixed: 9 of 9 probes never completed after the load ended and the relay went idle, and 3–4 of 20
+  never completed under load inside a 120 s bound. Every capacity claim about concurrent users or
+  sessions is provisional, and the honest framing stays one small app, one reader at a time.
+- **Two WebKit skips, which are engine facts rather than our gaps.** `media-playback` is skipped because
+  WebKit's media loader does not route through a service worker; `post-redirect-307` because WebKit
+  drops the body of a POST it re-sends after a worker-answered redirect. The run prints both reasons,
+  and `media-segment` and `form-post` cover those channels on all three engines.
 
 ## The numbers, and on which host
 
 | Figure | Subject | Host and range | Date |
 |---|---|---|---|
 | 22/22 cells | interop matrix, WebSocket and WebTransport carriers | GitHub `ubuntu-latest`; every push and pull request | continuously |
-| 29 checks / 10 cases | tier-1 corpus, each a real page channel | GitHub `ubuntu-latest`; Chromium, Firefox, WebKit | every push and pull request |
+| 230 checks / 24 cases | tier-1 corpus, each a real page channel | `DESKTOP-OKF8SI2`, Windows x86_64, Node 24.12.0; Chromium, Firefox, WebKit; 31.7 s; 2 skipped on WebKit, reasons printed | 2026-12-17 |
 | 34 of 51 contained, 43 loaded | tier-2 live corpus, real public origins | GitHub `ubuntu-latest`, Chromium; 51 origins | 2026-12-15 baseline, nightly |
 | 90 checks | DNS over a connected UDP association, 20 names × A and AAAA | `dns` job, GitHub `ubuntu-latest`; Chromium and Firefox; the log line is `90/90 DNS-over-UDP checks passed` | 2026-12-17, wayfarer run 50060458533 |
 | 32/32 checks, 5.7 s | two-tab game, 100 moves | `DESKTOP-OKF8SI2`, Windows x86_64, loopback only | 2026-12-16 |
-| input-to-visible median **1.9 ms**, range **0.9–14.8 ms**, 75 trials | the typing tab's move to visible state, game demo | `DESKTOP-OKF8SI2`, Windows x86_64, loopback only — a transport floor, not an internet figure | 2026-12-16 |
-| 169 ms | rejoin after a mid-match reload with state intact | same host and run | 2026-12-16 |
+| input-to-visible median **1.9 ms**, range **0.9–14.8 ms**, 75 trials | the typing tab's move to visible state, game demo; **unloaded** (one session) | `DESKTOP-OKF8SI2`, Windows x86_64, loopback only — a transport floor, not an internet figure | 2026-12-16 |
+| 169 ms | rejoin after a mid-match reload with state intact; **unloaded** (one session) | same host and run | 2026-12-16 |
 | 20 browser checks, 14 wire tests | demo-proxy shell and relay policy | loopback fixtures in CI; the nine-origin sweep is manual and hits the public internet | every push and pull request |
 
 **Not repeated here, on purpose:** the v1 scope's 1 GiB transfer figures (1024 MiB, 37.1 MiB/s, 27.6 s)

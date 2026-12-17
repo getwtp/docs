@@ -60,8 +60,9 @@ POSTHOUSE_DIR=../posthouse npm test        # test/match.mjs, 32 checks
 **Recorded** on `DESKTOP-OKF8SI2` (Windows x86_64), 2026-12-16, loopback only: 32/32 checks in 5.7 s;
 100 moves accepted exactly once, counted three ways; identical final state hash on both tabs, read from
 the simulation *and* from each tab's DOM; rejoin after a mid-match reload in 169 ms; and
-**input-to-visible latency median 1.9 ms, range 0.9–14.8 ms over 75 trials**, measured in the tab that
-typed. That figure is a loopback floor for the transport, not a promise about the internet; the
+**input-to-visible latency median 1.9 ms, range 0.9–14.8 ms over 75 trials**, measured **unloaded**
+(one session) in the tab that typed. That figure is a loopback floor for the transport, not a promise
+about the internet; the
 repository also explains why a backgrounded tab reports a higher number (Chrome throttles it to roughly
 50 ms a task).
 
