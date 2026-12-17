@@ -26,12 +26,15 @@ The gate starts `posthouse` with `--udp-ports=53`, serves the page on loopback, 
 browsers. There is no hosted instance of the page or of the relay it needs, so this gate — not a URL —
 is how you try it.
 
-**Recorded:** 88 checks in the run that shipped in wayfarer#99 (2026-12-16): 20 names × A and AAAA in
-Chromium and Firefox, 40 questions → 40 datagrams out and 40 back, a zero-length and a 1024-byte
-datagram boundary-exact, a 1304-byte message refused with a sentence instead of split, and the page's
-own 40 rows asserted against the answers. That record does not name its host; the same gate runs in the
-`dns` CI job on GitHub's `ubuntu-latest` on every push and pull request, which is the reproducible
-host. The relay is `posthouse` v0.1.1 with port 53 opted into its UDP policy (`--udp-ports=53`).
+**Recorded:** **90/90 checks** in the `dns` job of
+[wayfarer run 50060458533](https://github.com/getwtp/wayfarer/actions/runs/50060458533) (2026-12-17,
+GitHub `ubuntu-latest`), whose log line is `90/90 DNS-over-UDP checks passed; resolved answers recorded
+in browser/.out/dns.json`. The gate itself is
+[`browser/test-dns.mjs`](https://github.com/getwtp/wayfarer/blob/main/browser/test-dns.mjs): 20 names ×
+A and AAAA in Chromium and Firefox, 40 questions → 40 datagrams out and 40 back, a zero-length and a
+1024-byte datagram boundary-exact, a message larger than the negotiated `max_datagram` (1200 bytes)
+refused with a sentence instead of split, and the page's own 40 rows asserted against the answers. The relay is `posthouse` v0.1.1 with port 53 opted
+into its UDP policy (`--udp-ports=53`).
 
 **What it proves:** a browser can own a connected UDP association and speak DNS over it, and the page
 renders exactly the answers the API returned.

@@ -11,9 +11,9 @@ document, promises no dates, and names the evidence for every claim.
 | WTP 1 and WTP 2 on the wire, between two independent implementations | 22-cell [interop matrix](https://github.com/getwtp/wayfarer/blob/main/docs/interop-matrix.md), every cell a real transfer or a real refusal over a real socket; no gaps | `interop` CI job, GitHub `ubuntu-latest`, every push and pull request |
 | A Rust client that fetches real HTTPS pages | `wayfarer fetch` from [getwtp/http](https://github.com/getwtp/http), TLS and HTTP/1.1 in the client | the repository's own tests and the [quick start](guide.md#from-nothing-to-a-page-in-a-browser) |
 | A C program compiled to WASM using the same translator | `wayfetch`, built with clang, driven by a Node host | `c client — clang to WASM` CI job |
-| A real page through a service worker, with TLS 1.3 in the worker | ten channel cases, 29 checks, on Chromium, Firefox and WebKit | `corpus` CI job, every push and pull request |
-| How much of the real web that path carries | first live baseline: **34 of 51 origins loaded and contained in the prefix; 43 loaded at all; every failure owned**; dated 2026-12-15 | `live-corpus` job, GitHub `ubuntu-latest`, Chromium, nightly at 07:00 UTC |
-| UDP from a browser tab, and DNS over it | 20 names × A and AAAA in Chromium and Firefox, one datagram each way, boundary and over-size cases; 88 checks in the recorded run | `dns` CI job, GitHub `ubuntu-latest`, every push and pull request |
+| A real page through a service worker, with TLS 1.3 in the worker | ten channel cases, 29 checks, on Chromium, Firefox and WebKit, per the [corpus README](https://github.com/getwtp/wayfarer/blob/main/corpus/README.md) | `corpus` CI job, every push and pull request |
+| How much of the real web that path carries | first live baseline: **34 of 51 origins loaded and contained in the prefix; 43 loaded at all; every failure owned**; dated 2026-12-15 in [design 004](https://github.com/getwtp/wayfarer/blob/main/docs/design/004-corpus-and-attribution.md), with the 43 and the five owned failures in [v2-plan B1](https://github.com/getwtp/wayfarer/blob/main/docs/v2-plan.md) | `live-corpus` job, GitHub `ubuntu-latest`, Chromium, nightly at 07:00 UTC |
+| UDP from a browser tab, and DNS over it | 20 names × A and AAAA in Chromium and Firefox, one datagram each way, boundary and over-size cases; **90/90 checks** in the `dns` job of [wayfarer run 50060458533](https://github.com/getwtp/wayfarer/actions/runs/50060458533) (2026-12-17), which prints `90/90 DNS-over-UDP checks passed` | `dns` CI job, GitHub `ubuntu-latest`, every push and pull request |
 | WebTransport as a second carrier | six `wt/*` cells including transfer, UDP, datagrams, stream resume, session resume, priorities | `interop` CI job |
 | A game server that is an ordinary TCP listener, played from two tabs | 32/32 checks; 100 moves accepted exactly once; equal final state hash on both tabs | `getwtp/demo-game`, `npm test`, recorded on `DESKTOP-OKF8SI2` |
 | A product-shaped shell over the stack | tabs, history, settings, diagnostics, a named failure surface, a generated coverage page with per-claim sources | `getwtp/demo-proxy`, `npm test`; shell is not hosted |
@@ -44,7 +44,7 @@ document, promises no dates, and names the evidence for every claim.
 | 22/22 cells | interop matrix, WebSocket and WebTransport carriers | GitHub `ubuntu-latest`; every push and pull request | continuously |
 | 29 checks / 10 cases | tier-1 corpus, each a real page channel | GitHub `ubuntu-latest`; Chromium, Firefox, WebKit | every push and pull request |
 | 34 of 51 contained, 43 loaded | tier-2 live corpus, real public origins | GitHub `ubuntu-latest`, Chromium; 51 origins | 2026-12-15 baseline, nightly |
-| 88 checks | DNS over a connected UDP association, 20 names × A and AAAA | the recorded run (wayfarer#99) does not name its host; the same gate runs on GitHub `ubuntu-latest` in the `dns` job | 2026-12-16 |
+| 90 checks | DNS over a connected UDP association, 20 names × A and AAAA | `dns` job, GitHub `ubuntu-latest`; Chromium and Firefox; the log line is `90/90 DNS-over-UDP checks passed` | 2026-12-17, wayfarer run 50060458533 |
 | 32/32 checks, 5.7 s | two-tab game, 100 moves | `DESKTOP-OKF8SI2`, Windows x86_64, loopback only | 2026-12-16 |
 | input-to-visible median **1.9 ms**, range **0.9–14.8 ms**, 75 trials | the typing tab's move to visible state, game demo | `DESKTOP-OKF8SI2`, Windows x86_64, loopback only — a transport floor, not an internet figure | 2026-12-16 |
 | 169 ms | rejoin after a mid-match reload with state intact | same host and run | 2026-12-16 |
@@ -80,8 +80,9 @@ listed as blocked. It is the next release, not a promise about a date: the gate 
 
 ## How this page is kept
 
-Every row above links to the run, the document or the repository that produced it. A figure names its
-subject, host and range; a blocked item names what it waits on, so a reader can tell blocked from
-unfinished. When a recorded run does not name its host, this page says so. If a claim here is wrong,
-the linked source is the thing to fix first — this page is prose, and drifted prose is the failure mode
-this site exists to avoid.
+Every row above links to the run, the document or the repository that produced it. A figure is copied
+from a command's output or a merged artifact, and that source is named next to it; no figure comes from
+a report summary, a thread message or a memory. A figure names its subject, host and range; a blocked
+item names what it waits on, so a reader can tell blocked from unfinished. When a recorded run does not
+name its host, this page says so. If a claim here is wrong, the linked source is the thing to fix first
+— this page is prose, and drifted prose is the failure mode this site exists to avoid.

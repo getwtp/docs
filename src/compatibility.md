@@ -13,8 +13,10 @@ channel a page can need through the **real** service worker and the **real** rel
 - **Tier 2** — the live corpus: 51 real origins in Chromium, on a schedule and on request. It never
   runs on a pull request and is never a required check, on purpose: a suite that goes red for reasons
   nobody can fix gets ignored. Its first recorded baseline, on 2026-12-15, was **34 of 51 origins
-  loaded and contained in the prefix, 43 loaded at all, every failure owned by a component**. It runs
-  on GitHub's `ubuntu-latest` runner in the
+  loaded and contained in the prefix, 43 loaded at all, every failure owned by a component** — the 34
+  and the date are in [design 004](https://github.com/getwtp/wayfarer/blob/main/docs/design/004-corpus-and-attribution.md),
+  the 43 and the five owned failures in [v2-plan B1](https://github.com/getwtp/wayfarer/blob/main/docs/v2-plan.md).
+  It runs on GitHub's `ubuntu-latest` runner in the
   [nightly workflow](https://github.com/getwtp/wayfarer/blob/main/.github/workflows/nightly.yml) at
   07:00 UTC.
 
