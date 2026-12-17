@@ -1,0 +1,18 @@
+{
+  "name": "getwtp-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The public documentation site for Wayfarer and the Wayfarer Transport Protocol.",
+  "type": "module",
+  "scripts": {
+    "build": "mdbook build",
+    "serve": "mdbook serve --open",
+    "check:summary": "node scripts/check-summary.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check": "npm run build && npm run check:summary && npm run check:links"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "AGPL-3.0-only AND CC-BY-4.0"
+}
