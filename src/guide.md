@@ -82,10 +82,18 @@ Two honest notes before you run it:
   live corpus's `34 of 51` are run results with dates and provenance on the page; they are not
   hand-maintained prose. Its numbers are live-tier and nightly, so treat them as a dated observation,
   not a guarantee.
+- **Capacity is provisional.** The relay serves under load, but a WebTransport session admitted while
+  it is saturated can wedge until [getwtp/posthouse#13](https://github.com/getwtp/posthouse/issues/13)
+  is fixed: probes have never completed after the load ended and the relay went idle. One small app
+  and one reader at a time is the honest framing; nothing here promises a crowd.
 
 ## What this path does not give you
 
 No sandbox and no JavaScript rewriting pass, so a site that builds its URLs in script may break. The
-service worker answers `GET` only and buffers a response body up to 2 MiB before rewriting it. There is
-no HTTP/2 or above. A page cannot survive a carrier drop yet. The
-[status page](status.md) says which of these is blocked and on what.
+service worker carries `GET`, `HEAD`, `POST`, `PUT`, `PATCH` and `DELETE`; a request body is read whole
+and bounded at 1 MiB before a stream opens, and a body past that bound is refused with
+`413 wayfarer: request body over 1048576 bytes`. The response side still buffers a body up to 2 MiB
+before rewriting it, and methods outside that set answer `405`. There is no HTTP/2 or above. A page
+cannot survive a carrier drop yet. The
+[corpus README](https://github.com/getwtp/wayfarer/blob/main/corpus/README.md) records the run behind
+those facts; the [status page](status.md) says which of these is blocked and on what.
