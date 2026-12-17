@@ -61,7 +61,7 @@ document, promises no dates, and names the evidence for every claim.
 | 32/32 checks, 5.7 s | two-tab game, 100 moves | `DESKTOP-OKF8SI2`, Windows x86_64, loopback only | 2026-12-16 |
 | input-to-visible median **1.9 ms**, range **0.9–14.8 ms**, 75 trials | the typing tab's move to visible state, game demo; **unloaded** (one session) | `DESKTOP-OKF8SI2`, Windows x86_64, loopback only — a transport floor, not an internet figure | 2026-12-16 |
 | 169 ms | rejoin after a mid-match reload with state intact; **unloaded** (one session) | same host and run | 2026-12-16 |
-| 20 browser checks, 14 wire tests | demo-proxy shell and relay policy | loopback fixtures in CI; the nine-origin sweep is manual and hits the public internet | every push and pull request |
+| 33 browser checks (33/33, 17.9 s), 14 wire tests | demo-proxy shell and relay policy; the figure is from the demo-proxy [README](https://github.com/getwtp/demo-proxy#gates-what-runs-where-and-when), run on `DESKTOP-OKF8SI2` (Windows) 2026-12-17 | loopback fixtures in CI (`ubuntu-latest`, every push and pull request); the nine-origin sweep is manual and hits the public internet | 2026-12-17 |
 
 **Not repeated here, on purpose:** the v1 scope's 1 GiB transfer figures (1024 MiB, 37.1 MiB/s, 27.6 s)
 are recorded in the [repository README](https://github.com/getwtp/wayfarer#status-v1) without naming a
