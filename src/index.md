@@ -40,6 +40,7 @@ record for the rest.
 
 | If you want to | Read |
 |---|---|
+| start from nothing, in one page | [If you have never heard of WTP](start.md) |
 | use it, from a relay to a real page | [Using it](guide.md) |
 | touch it without installing a proxy | [The demos](demos.md) |
 | see what is measured and what is missing | [Status](status.md) |

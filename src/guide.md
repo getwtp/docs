@@ -73,9 +73,9 @@ and which of them are gates, and the coverage page.
 
 Two honest notes before you run it:
 
-- **It is not deployed.** There is no public instance today; run it locally with `npm install && npm run dev`
-  (Wrangler on port 8787). Deploying it is a decision, not a missing script — the repository already has
-  a deploy-on-push job that skips cleanly when the credentials are absent.
+- **It is deployed, and it also runs locally.** [demo.vaultless.dev](https://demo.vaultless.dev) is the
+  hosted shell, on a `posthouse` relay rather than the Worker's own `/wtp`; `npm install && npm run dev`
+  runs the same thing on port 8787.
 - **The coverage page is generated, not hosted.** `/coverage.html` is built by `node build.mjs` from
   `data/*.json` and `client/known-origins.json`, and two gates decide it: every displayed claim must
   have a source, and the page's own rendering is counted against the data. The nine-origin list and the

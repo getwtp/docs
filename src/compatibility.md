@@ -66,7 +66,8 @@ demos' repositories.
 
 **Caveat, in the page's own terms:** the coverage numbers are **live-tier and nightly**. They describe
 the origins that were probed on the recorded date, not every site you might try, and not a promise
-about tomorrow. The demo-proxy shell is not deployed, so the page is built locally rather than hosted.
+about tomorrow. The demo-proxy shell is deployed at [demo.vaultless.dev](https://demo.vaultless.dev), where
+`/coverage.html` is part of the same build.
 
 ## What "compatible" does not mean yet
 

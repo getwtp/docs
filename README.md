@@ -42,6 +42,7 @@ external URL, and it failed on both before they were restored.
 | Path | What |
 |---|---|
 | `src/index.md` | Start here: what Wayfarer and WTP are, and the state of the project. |
+| `src/start.md` | For a reader who has never heard of WTP: what it is, what it can and cannot do with a number beside each limit, and the two commands that start it. |
 | `src/guide.md` | The route from a relay to a real page, linking the guides that ship with the code. |
 | `src/design.md` | One line per design document, and a link. |
 | `src/compatibility.md` | The corpus, the interop matrix, the coverage page, and the caveat on its numbers. |

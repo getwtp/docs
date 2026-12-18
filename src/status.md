@@ -25,9 +25,11 @@ document, promises no dates, and names the evidence for every claim.
   and `wt/v2-to-v2/stream-resume` both recover a terminated carrier — but the `waf_*` ABI has no
   attach-and-token call, so the shipped browser host cannot send `RESUME`. This is *blocked* on a
   [getwtp/translator](https://github.com/getwtp/translator) release, not on design work in the browser.
-- **A hosted demo.** There is no public instance of `getwtp/demo-proxy` and no hosted coverage page. It
-  runs locally with `npm run dev`; deployment is a decision (credentials and an origin policy), not a
-  missing script. The repository's deploy job skips cleanly while the credentials are absent.
+- **A hosted demo that is the current tree.** `getwtp/demo-proxy` is hosted at
+  [demo.vaultless.dev](https://demo.vaultless.dev) against the `posthouse` relay on a server. What a
+  hosted build can lack is a record that it is the tree: the `/version` stamp and the deploy read-back
+  are in getwtp/demo-proxy#30, unmerged at this writing, so the deployment names its own commit in
+  `wrangler deployments list` rather than on the site.
 - **A public URL for this site.** This book builds from source and is not published. Deploying it is
   the same hosting decision as the demo; the build and the link gate are done.
 - **UDP beyond one connected association.** The DNS demo proves a connected association to one
