@@ -86,7 +86,8 @@ Two commands, from a machine with Node 22 or later. The first clones the reposit
 git clone https://github.com/getwtp/wayfarer && cd wayfarer && node browser/fetch-wtp.mjs && (cd relay && npm install) && node relay/src/relay.mjs 8081
 ```
 
-The second serves the browser harness that points at it; open `http://127.0.0.1:8090/`:
+The second, from the same `wayfarer` folder, serves the browser harness that points at it; open
+`http://127.0.0.1:8090/`:
 
 ```sh
 node browser/serve.mjs --port 8090 --relay 127.0.0.1:8081
