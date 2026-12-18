@@ -1,4 +1,9 @@
 {
   "note": "External link failures are failures by default. An entry here is an exception with a reason, kept in the repository on purpose so it is reviewable. Hosts that rate-limit a checker are the only expected use.",
-  "allow": []
+  "allow": [
+    {
+      "host": "demo.vaultless.dev",
+      "reason": "Cloudflare's bot management answers the CI runner's datacenter address with 403 (run 50323726223, twice: 403, 403) and 200 from a browser on 2026-12-18. The host is a live deployment, not a dead link, and a checker that cannot see it would otherwise decide the book is broken from a network the reader is not on."
+    }
+  ]
 }

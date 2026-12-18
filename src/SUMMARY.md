@@ -1,6 +1,7 @@
 # Summary
 
 - [Start here](index.md)
+- [If you have never heard of WTP](start.md)
 - [Using it](guide.md)
 - [What is being decided](design.md)
 - [Compatibility and coverage](compatibility.md)
