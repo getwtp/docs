@@ -26,7 +26,7 @@ demo exists to disprove. `node test/series.mjs` in
 [getwtp/demo-proxy](https://github.com/getwtp/demo-proxy) opens a fresh browser per iteration, in a
 fresh profile with a fresh relay session, loads the seven advertised origins in order, and stops at the
 first origin that does not render. The run recorded on 2026-12-18 against the live deployment:
-**20 of 20 iterations, 140 of 140 origin visits rendered, 0 blocks**, 156.3 s wall. A block is a
+**20 of 20 iterations, 140 of 140 origin visits rendered, 0 blocks**, 178.8 s wall. A block is a
 failure, not a retry: the iteration and the page name what died.
 
 ## What it cannot do, and why
